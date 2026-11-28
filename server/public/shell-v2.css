@@ -1616,6 +1616,7 @@ html[dir="rtl"] .notif-wrap { /* keep layout */ }
   display: inline-block; min-width: 16px; padding: 0 5px; margin-left: 4px;
   border-radius: 999px; background: #ef4444; color: #fff; font-size: 10px; line-height: 16px;
 }
+.pill-badge[hidden] { display: none !important; }
 
 /* ——— Chats tools / search / media / prices ——— */
 .chat-thread-head {

@@ -50,6 +50,8 @@ check('instruction is last and the other actions keep their order', JSON.stringi
   'btn-settings-usefulness',
   'btn-settings-director',
   'btn-settings-supply',
+  'btn-settings-mail',
+  'pill-mail-badge',
   'btn-settings-mail-stats',
   'btn-settings-activity',
   'btn-settings-als',

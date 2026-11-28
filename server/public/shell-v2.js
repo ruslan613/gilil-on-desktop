@@ -6070,6 +6070,7 @@
     bindSettingsLink('btn-settings-usefulness', 'usefulness');
     bindSettingsLink('btn-settings-director', 'director');
     bindSettingsLink('btn-settings-supply', 'supply');
+    bindSettingsLink('btn-settings-mail', 'mail');
     bindSettingsLink('btn-settings-mail-stats', 'mail-stats');
     bindSettingsLink('btn-settings-activity', 'activity');
     const tendersCrm = document.getElementById('btn-tenders-open-crm');

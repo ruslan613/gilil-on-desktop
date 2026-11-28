@@ -33,13 +33,19 @@ check('CRM stays in the top navigation', nav.includes('data-section="crm"') && n
 check('Gilil Supply left the top navigation', !nav.includes('data-section="supply"') && !nav.includes('id="pill-supply"'));
 check('mail statistics left the top navigation', !nav.includes('data-section="mail-stats"'));
 check('journal left the top navigation', !nav.includes('data-section="activity"'));
+check('mail left the top navigation', !nav.includes('data-section="mail"') && !nav.includes('id="pill-mail"'));
+check('funnel is not a top-navigation tab', !nav.includes('data-section="funnel"') && !nav.includes('data-i18n="nav.funnel"'));
 check('Gilil Supply is a settings action', settings.includes('id="btn-settings-supply"') && settings.includes('data-i18n="nav.supply"'));
 check('mail statistics is a settings action', settings.includes('id="btn-settings-mail-stats"') && settings.includes('data-i18n="nav.mail_stats"'));
 check('journal is a settings action', settings.includes('id="btn-settings-activity"') && settings.includes('data-i18n="nav.activity"'));
+check('mail is a settings action', settings.includes('id="btn-settings-mail"') && settings.includes('data-i18n="nav.mail"') && settings.includes('id="pill-mail-badge"'));
+check('a zero mail count stays hidden', css.includes('.pill-badge[hidden]'));
+check('funnel is a settings action', settings.includes('id="btn-settings-funnel"') && settings.includes('data-i18n="nav.funnel"'));
 check('no invented delete-supply control', !/delete-supply|удалить поставк|删除供应/i.test(html + js));
 check('supply section still exists', html.includes('id="sec-supply"') && html.includes('id="supply-frame"'));
 check('role gates still target the moved entries', js.includes("$('#btn-settings-mail-stats')") && js.includes("$('#btn-settings-activity')"));
-check('settings links still open the same sections', js.includes("bindSettingsLink('btn-settings-supply', 'supply')") && js.includes("bindSettingsLink('btn-settings-mail-stats', 'mail-stats')") && js.includes("bindSettingsLink('btn-settings-activity', 'activity')"));
+check('settings links still open the same sections', js.includes("bindSettingsLink('btn-settings-supply', 'supply')") && js.includes("bindSettingsLink('btn-settings-mail', 'mail')") && js.includes("bindSettingsLink('btn-settings-mail-stats', 'mail-stats')") && js.includes("bindSettingsLink('btn-settings-activity', 'activity')") && js.includes("bindSettingsLink('btn-settings-funnel', 'funnel')"));
+check('mail and funnel screens remain', html.includes('id="sec-mail"') && html.includes('id="sec-funnel"'));
 
 check('top tabs wrap instead of a clipping scrollbar', /flex-wrap:\s*wrap/.test(css) && css.includes('scrollbar-width: none'));
 check('top tab font is the 12.5px baseline plus exactly 2pt', css.includes('calc(12.5px + (2 * 96px / 72))'));
@@ -99,6 +105,7 @@ check('Chinese shell strings do not contain Cyrillic', zhCyr === 0);
 check('English shell strings are not Chinese or Russian leftovers', enForeign === 0);
 check('Chinese reload control is Chinese', I18N.zh['supply.reload'] === '刷新');
 check('journal and mail statistics have natural labels', I18N.ru['nav.activity'] === 'Журнал' && I18N.en['nav.activity'] === 'Activity log' && I18N.zh['nav.mail_stats'] === '邮件统计' && I18N.en['nav.mail_stats'] === 'Mail statistics');
+check('mail and funnel settings labels are localized', I18N.ru['nav.mail'] === 'Почта' && I18N.en['nav.mail'] === 'Mail' && I18N.zh['nav.mail'] === '邮件' && I18N.ru['nav.funnel'] === 'Воронка' && I18N.en['nav.funnel'] === 'Funnel' && I18N.zh['nav.funnel'] === '订单漏斗');
 const roleToast = ['toast.tpl_deny', 'toast.tpl_count', 'toast.mail_stats_deny'].map((k) => I18N.zh[k] + '\n' + I18N.ru[k]).join('\n');
 check('Russian and Chinese role toasts use role words, not admin/director ids', !/admin|director/i.test(roleToast));
 check('role fixture stays off in the desktop shell and off outside localhost', js.includes('window.gililDesktop') && js.includes('/Electron/i.test') && js.includes("get('fixtureRole')") && js.includes("host !== '127.0.0.1'") && js.includes("host !== 'localhost'"));
